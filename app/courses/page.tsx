@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Navigation } from "@/components/navigation"
+import { NavigationWrapper as Navigation } from "@/components/navigation-wrapper"
 import { Footer } from "@/components/footer"
 
 const courses = [

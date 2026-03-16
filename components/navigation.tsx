@@ -18,7 +18,7 @@ const navLinks = [
   { href: "#ueber-mich", label: "Über mich" },
   { href: "#ablauf", label: "Ablauf" },
   { href: "#referenzen", label: "Referenzen" },
-  { href: "#lebenslauf", label: "Lebenslauf" },
+  { href: "/lebenslauf", label: "Lebenslauf" },
   { href: "#kontakt", label: "Kontakt" },
 ]
 
@@ -85,7 +85,7 @@ export function Navigation({ subpage = false }: { subpage?: boolean }) {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={prefix + link.href}
+                href={link.href.startsWith("/") && !link.href.startsWith("/#") ? link.href : prefix + link.href}
                 className={cn(
                   "px-4 py-2 text-sm transition-colors rounded-md",
                   activeSection === link.href.substring(1)
@@ -100,35 +100,35 @@ export function Navigation({ subpage = false }: { subpage?: boolean }) {
 
           {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <Menu className="size-5" />
-                <span className="sr-only">Menü öffnen</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-background/95 backdrop-blur-xl border-border">
-              <SheetHeader>
-                <SheetTitle className="text-left">Navigation</SheetTitle>
-              </SheetHeader>
-              <nav className="flex flex-col gap-2 mt-8">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={prefix + link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "px-4 py-3 text-base transition-colors rounded-md",
-                      activeSection === link.href.substring(1)
-                        ? "text-primary font-medium bg-primary/10"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                    )}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
+              <SheetTrigger asChild className="md:hidden">
+                <Button variant="ghost" size="icon">
+                  <Menu className="size-5" />
+                  <span className="sr-only">Menü öffnen</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-background/95 backdrop-blur-xl border-border">
+                <SheetHeader>
+                  <SheetTitle className="text-left">Navigation</SheetTitle>
+                </SheetHeader>
+                <nav className="flex flex-col gap-2 mt-8">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href.startsWith("/") && !link.href.startsWith("/#") ? link.href : prefix + link.href}
+                      onClick={() => setIsOpen(false)}
+                      className={cn(
+                        "px-4 py-3 text-base transition-colors rounded-md",
+                        activeSection === link.href.substring(1)
+                          ? "text-primary font-medium bg-primary/10"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                      )}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
         </nav>
       </div>
     </header>

@@ -1,11 +1,10 @@
-import { Navigation } from "@/components/navigation"
+import { NavigationWrapper as Navigation } from "@/components/navigation-wrapper"
 import { HeroSection } from "@/components/hero-section"
 import { CoursesSection } from "@/components/courses-section"
 import { AboutSection } from "@/components/about-section"
 import { ProcessSection } from "@/components/process-section"
 import { ReferencesSection } from "@/components/references-section"
 import { ResumeSection } from "@/components/resume-section"
-import { CertificationsSection } from "@/components/certifications-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
@@ -19,7 +18,6 @@ export default function Home() {
       <ProcessSection />
       <ReferencesSection />
       <ResumeSection />
-      <CertificationsSection />
       <ContactSection />
       <Footer />
     </main>
